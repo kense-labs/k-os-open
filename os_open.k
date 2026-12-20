@@ -1,7 +1,7 @@
 namespace os_open;
 
 import std;
-import .internal.core;
+import .internal.os_open_core;
 
 struct OpenReply {
     ok:        bool = false,
@@ -19,7 +19,7 @@ fn open_uri(opener_available: bool, uri: const u8[:]) -> OpenReply {
     if !opener_available {
         return OpenReply { ok: false, rc: 1, scheme_id: 0 };
     }
-    let scheme = core::classify_scheme(uri);
+    let scheme = os_open_core::classify_scheme(uri);
     if scheme == 0 {
         return OpenReply { ok: false, rc: 2, scheme_id: 0 };
     }

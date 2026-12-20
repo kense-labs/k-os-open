@@ -1,4 +1,4 @@
-namespace core;
+namespace os_open_core;
 
 import std;
 
