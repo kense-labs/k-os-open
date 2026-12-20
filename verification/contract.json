@@ -1,0 +1,8 @@
+{
+  "scope": "默认应用 URI 唤起器，按白名单（https://, http://, mailto:, file://）放行安全协议并阻断命令注入或危险方案。",
+  "domain": "桌面服务可用性与各类安全/危险 URI 方案共 24 组唤起校验。",
+  "mutant": [
+    "    if scheme == 0 {",
+    "    if scheme < 0 {"
+  ]
+}
