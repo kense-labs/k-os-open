@@ -9,13 +9,13 @@ struct OpenReply {
     scheme_id: i64  = 0,
 }
 
-fn open_diagnostic(rc: i64) -> const u8[:] {
+inline fn open_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "desktop opener unavailable"; }
     return "URI scheme blocked or malformed";
 }
 
-fn open_uri(opener_available: bool, uri: const u8[:]) -> OpenReply {
+inline fn open_uri(opener_available: bool, uri: const u8[:]) -> OpenReply {
     if !opener_available {
         return OpenReply { ok: false, rc: 1, scheme_id: 0 };
     }
